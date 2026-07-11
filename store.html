@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Shop - Novela</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+
+  <!-- Web Sidebar -->
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="store-header glass-card">
+      <div class="header-left">
+        <h1 class="store-title">Theme Shop</h1>
+        <p class="store-subtitle">Customize your workspace and reading interface.<br> Unlock new visual themes using your earned EXP!</p>
+      </div>
+      <div class="header-right" id="user-exp-balance-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div class="exp-info">
+          <span class="exp-label">YOUR BALANCE</span>
+          <span class="exp-value" id="user-exp-display">0 EXP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Themes  -->
+    <div class="themes-grid" id="store-themes-grid">
+      <!-- Loader spinner while loading themes -->
+      <div class="dots-loader"><span></span><span></span><span></span></div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>

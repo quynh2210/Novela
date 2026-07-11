@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Novela</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Dynamic Web Sidebar -->
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <div class="admin-header">
+      <h1 class="admin-title">Admin Dashboard</h1>
+      <p class="admin-subtitle">Monitor catalog performance and manage webnovel curation</p>
+    </div>
+
+    <!-- Admin stats cards -->
+    <div class="admin-stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-icon users-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-details">
+          <h3 id="stat-total-users">Loading...</h3>
+          <p>Total Registered Users</p>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon stories-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2-2.5z"/><path d="M6 6h10M6 10h10"/></svg>
+        </div>
+        <div class="stat-details">
+          <h3 id="stat-total-stories">Loading...</h3>
+          <p>Total Written Stories</p>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon views-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="stat-details">
+          <h3 id="stat-total-views">Loading...</h3>
+          <p>Catalog Accumulated Views</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage Catalog Section -->
+    <div class="admin-catalog-section glass-card">
+      <div class="catalog-header">
+        <h2>Manage Stories</h2>
+        <div class="catalog-controls">
+          <input type="text" id="catalog-search" class="admin-search-input" placeholder="Search by title or author...">
+          <div class="select-wrapper">
+            <select id="catalog-filter-featured" class="admin-select">
+              <option value="all">All Stories</option>
+              <option value="featured">Featured Only</option>
+              <option value="normal">Standard Only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Title & Author</th>
+              <th>Stats</th>
+              <th>Visibility</th>
+              <th>Curation (Featured)</th>
+              <th>Status (Hidden)</th>
+            </tr>
+          </thead>
+          <tbody id="admin-stories-tbody">
+            <tr>
+              <td colspan="6" class="table-loading">
+                <div class="dots-loader"><span></span><span></span><span></span></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

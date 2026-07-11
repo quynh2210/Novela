@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Stories - Novela</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+
+  <!-- Dynamic Web Sidebar -->
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <div class="search-header-container">
+      <h1 class="search-page-title">Explore Stories</h1>
+      <p class="search-page-subtitle">Find your next favorite web novel from our community</p>
+      
+      <!-- Search Input Area -->
+      <div class="search-box-wrapper glass-card">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.603 10.603Z" />
+        </svg>
+        <input type="text" id="search-input" class="search-input-field" placeholder="Search by title, description, or author...">
+        <button id="search-clear-btn" class="clear-btn" style="display: none;">
+          <svg viewBox="0 0 24 24" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Filters Panel -->
+      <div class="filters-panel glass-card">
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <div class="select-wrapper">
+            <select id="filter-category" class="filter-select">
+              <option value="all">All Genres</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="romance">Romance</option>
+              <option value="sci-fi">Sci-Fi</option>
+              <option value="mystery">Mystery</option>
+              <option value="adventure">Adventure</option>
+              <option value="system">System</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-status">Status</label>
+          <div class="select-wrapper">
+            <select id="filter-status" class="filter-select">
+              <option value="all">All Statuses</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-rating">Min Rating</label>
+          <div class="select-wrapper">
+            <select id="filter-rating" class="filter-select">
+              <option value="0">Any Rating</option>
+              <option value="3">3+ Stars</option>
+              <option value="4">4+ Stars</option>
+              <option value="4.5">4.5+ Stars</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-by">Sort By</label>
+          <div class="select-wrapper">
+            <select id="sort-by" class="filter-select">
+              <option value="updated">New Updates</option>
+              <option value="views">Most Views</option>
+              <option value="rating">Highest Rated</option>
+              <option value="alphabetical">A - Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tag Filters -->
+      <div class="tags-filter-section">
+        <span class="tags-label">Popular Tags:</span>
+        <div class="tags-cloud" id="tags-cloud-container">
+          <span class="filter-tag-chip" data-tag="magic">Magic</span>
+          <span class="filter-tag-chip" data-tag="reincarnation">Reincarnation</span>
+          <span class="filter-tag-chip" data-tag="system">System</span>
+          <span class="filter-tag-chip" data-tag="villain">Villain</span>
+          <span class="filter-tag-chip" data-tag="romance">Romance</span>
+          <span class="filter-tag-chip" data-tag="isekai">Isekai</span>
+          <span class="filter-tag-chip" data-tag="action">Action</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section">
+      <div class="results-meta">
+        <span id="results-count">Finding stories...</span>
+      </div>
+
+      <!-- Story Grid -->
+      <div class="stories-grid-container" id="search-results-grid">
+        <!-- Skeleton Loaders -->
+        <div class="story-skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-details">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-desc"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+        <div class="story-skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-details">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-desc"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+        <div class="story-skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-details">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-desc"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

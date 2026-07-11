@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library - Novela</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/library.css">
+</head>
+<body>
+
+  <!-- Dynamic Web Sidebar -->
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <div class="library-header-container">
+      <h1 class="library-page-title">My Library</h1>
+      <p class="library-page-subtitle">Track your bookmarked stories and reading history</p>
+
+      <!-- Tabs navigation -->
+      <div class="library-tabs">
+        <button class="library-tab-btn active" id="tab-bookmarks" data-tab="bookmarks">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Bookmarks</span>
+        </button>
+        <button class="library-tab-btn" id="tab-history" data-tab="history">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Reading History</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Auth message / Guest View -->
+    <div class="library-auth-wall" id="library-auth-wall" style="display: none;">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3>Sign In Required</h3>
+        <p>Please log in to synchronize your bookmarks and track your reading progress.</p>
+        <a href="auth.html" class="btn btn-primary" style="margin-top: 16px;">Sign In Now</a>
+      </div>
+    </div>
+
+    <!-- Library Content Section -->
+    <section class="library-content-section" id="library-content-section">
+      
+      <!-- Grid container for stories list -->
+      <div class="library-grid-container" id="library-grid">
+        <!-- Skeleton loaders -->
+        <div class="story-skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-details">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-desc"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+        <div class="story-skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-details">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-desc"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+
+  </main>
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/library.js"></script>
+</body>
+</html>

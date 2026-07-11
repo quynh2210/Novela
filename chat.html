@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages - Novela</title>
+  <meta name="description" content="Chat with other authors and readers on Novela.">
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+  <!-- Dynamic Web Sidebar -->
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div class="chat-app-container">
+      
+      <!-- Left: Conversations List -->
+      <section class="chat-threads-sidebar glass-card">
+        <div class="chat-threads-header">
+          <h2 class="chat-title">Messages</h2>
+        </div>
+        <div class="chat-list" id="chat-list">
+          <!-- Dynamically populated threads -->
+          <div class="dots-loader"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <!-- Right: Active Chat Window -->
+      <section class="chat-viewport glass-card">
+        
+        <!-- Empty State -->
+        <div class="chat-viewport-empty" id="chat-viewport-empty">
+          <div class="chat-empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Select a conversation</h3>
+          <p>Choose an author or reader from the list to start messaging.</p>
+        </div>
+
+        <!-- Chat Content Area (hidden initially) -->
+        <div class="chat-viewport-content" id="chat-viewport-content" style="display: none;">
+          <!-- Top bar: partner profile info -->
+          <div class="chat-partner-header">
+            <a href="#" id="partner-profile-link" class="chat-partner-info">
+              <div class="partner-avatar-wrap">
+                <img src="" alt="" id="partner-avatar" class="partner-avatar" onerror="this.style.display='none'">
+                <div class="partner-avatar-placeholder" id="partner-avatar-placeholder">?</div>
+              </div>
+              <div class="partner-details">
+                <h3 class="partner-name" id="partner-name">Loading...</h3>
+                <span class="partner-status">Online</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Messages display area -->
+          <div class="chat-messages" id="chat-messages-container">
+            <!-- Dynamically populated messages -->
+          </div>
+
+          <!-- Bottom: Input bar -->
+          <div class="chat-input-bar">
+            <input type="text" id="chat-message-input" placeholder="Write a message..." autocomplete="off">
+            <button class="btn btn-primary btn-icon-only" id="btn-send-message" title="Send Message">
+              <!-- Sleek paper plane vector icon -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/chat.js"></script>
+</body>
+</html>

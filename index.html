@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novela - Read & Write Community Stories</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Dynamic Sidebar Container -->
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <!-- Hero Banner Section -->
+    <section class="hero-banner glass-card">
+      <div class="hero-overlay"></div>
+      <div class="hero-info">
+        <span class="badge">Featured Story</span>
+        <h1 class="hero-title" id="featured-title">Loading featured story...</h1>
+        <p class="hero-desc" id="featured-desc">...</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary" id="btn-read-featured">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Read Now</span>
+          </a>
+          <button class="btn btn-secondary" id="btn-bookmark-featured">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Add to Library</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-cover-container">
+        <img src="" alt="Cover" class="hero-cover-img" id="featured-cover" style="display: none;">
+      </div>
+    </section>
+
+    <!-- Trending Stories Section (Trending Now) -->
+    <section class="stories-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" class="section-icon"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          Trending Now
+        </h2>
+        <a href="search.html?sort=views" class="btn-link">See all</a>
+      </div>
+      <div class="stories-grid" id="trending-stories-grid">
+        <!-- Skeleton Loading cards -->
+        <div class="story-card-skeleton skeleton"></div>
+        <div class="story-card-skeleton skeleton"></div>
+        <div class="story-card-skeleton skeleton"></div>
+        <div class="story-card-skeleton skeleton"></div>
+      </div>
+    </section>
+
+    <!-- New Stories Section (New Updates) -->
+    <section class="stories-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" class="section-icon"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          New Updates
+        </h2>
+        <a href="search.html?sort=updated" class="btn-link">See all</a>
+      </div>
+      <div class="stories-list" id="new-stories-list">
+        <!-- Skeleton loading list -->
+        <div class="story-list-item-skeleton skeleton"></div>
+        <div class="story-list-item-skeleton skeleton"></div>
+        <div class="story-list-item-skeleton skeleton"></div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Novela</title>
+  <meta name="description" content="View and manage your Novela profile, EXP, follows, and authored stories.">
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+
+    <!-- Profile Hero Banner -->
+    <div class="profile-hero glass-card" id="profile-hero">
+      <div class="profile-hero-bg" id="profile-hero-bg"></div>
+
+      <div class="profile-hero-content">
+        <!-- Avatar -->
+        <div class="profile-avatar-wrap" id="profile-avatar-wrap">
+          <img src="" alt="Avatar" class="profile-avatar" id="profile-avatar" style="display:none;">
+          <div class="profile-avatar-placeholder" id="profile-avatar-placeholder">?</div>
+        </div>
+
+        <!-- Info -->
+        <div class="profile-info">
+          <h1 class="profile-name" id="profile-name">Loading...</h1>
+          <p class="profile-bio" id="profile-bio">No bio yet.</p>
+
+          <!-- EXP Bar -->
+          <div class="profile-exp-row" id="profile-exp-row">
+            <div class="exp-label">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="exp-value">0 EXP</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons (own profile vs other author) -->
+          <div class="profile-actions" id="profile-actions">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="profile-stats-row glass-card" id="profile-stats-row">
+      <div class="p-stat">
+        <span class="p-stat-value" id="stat-stories">—</span>
+        <span class="p-stat-label">Stories</span>
+      </div>
+      <div class="p-stat p-stat-clickable" id="stat-followers-btn">
+        <span class="p-stat-value" id="stat-follows">—</span>
+        <span class="p-stat-label">Followers</span>
+      </div>
+      <div class="p-stat p-stat-clickable" id="stat-following-btn">
+        <span class="p-stat-value" id="stat-following">—</span>
+        <span class="p-stat-label">Following</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs glass-card" id="profile-tabs">
+      <button class="profile-tab active" data-tab="stories" id="tab-stories">Stories</button>
+      <button class="profile-tab own-only" data-tab="settings" id="tab-settings" style="display:none;">Settings</button>
+    </div>
+
+    <!-- Tab: Stories -->
+    <div class="profile-tab-content active" id="tab-content-stories">
+      <div class="profile-stories-grid" id="profile-stories-grid">
+        <div class="dots-loader"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    
+    <!-- Tab: Settings (own profile only) -->
+    <div class="profile-tab-content" id="tab-content-settings">
+      <div class="profile-settings-card glass-card">
+        <h2 class="settings-section-title">Account Settings</h2>
+
+        <div class="settings-form">
+          <div class="settings-group">
+            <label for="settings-displayname">Display Name</label>
+            <input type="text" id="settings-displayname" class="settings-input" placeholder="Your display name">
+          </div>
+
+          <div class="settings-group">
+            <label for="settings-bio">Bio</label>
+            <textarea id="settings-bio" class="settings-textarea" placeholder="Tell readers about yourself..." rows="4"></textarea>
+          </div>
+
+          <div class="settings-group toggle-group">
+            <div>
+              <label class="toggle-label">Mute EXP Notifications</label>
+              <p class="toggle-desc">Disable the +25 EXP popup when finishing a chapter</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="settings-mute-exp">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-group toggle-group">
+            <div>
+              <label class="toggle-label">Mute All Notifications</label>
+              <p class="toggle-desc">Stop receiving in-app notifications entirely</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="settings-mute-notif">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Follows Modal Overlay -->
+  <div class="follows-modal-overlay" id="follows-modal-overlay">
+    <div class="follows-modal" id="follows-modal">
+      <div class="follows-modal-header">
+        <div class="follows-modal-tabs">
+          <button class="follows-modal-tab active" id="fmtab-followers" data-type="followers">Followers</button>
+          <button class="follows-modal-tab" id="fmtab-following" data-type="following">Following</button>
+        </div>
+        <button class="follows-modal-close" id="follows-modal-close">
+          <svg viewBox="0 0 24 24" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="follows-modal-body" id="follows-modal-body">
+        <div class="dots-loader"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/sidebar.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

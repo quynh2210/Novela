@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In & Sign Up - Novela</title>
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Glowing background orbs -->
+  <div class="auth-bg-gradient"></div>
+  <div class="auth-glow-orb orb-1"></div>
+  <div class="auth-glow-orb orb-2"></div>
+
+  <!-- Main Split Wrapper -->
+  <div class="auth-split-wrapper glass-card">
+    
+    <!-- Left Cột: Logo Panel (Solid Black) -->
+    <div class="auth-left-panel">
+      <a href="index.html" class="split-logo-link">
+        <img src="img/textlogo.png" alt="Novela Logo" class="split-logo-img" onerror="this.src='https://placehold.co/150x150/000000/ffffff?text=N'">
+      </a>
+      <p class="split-welcome-text">Write, read, and connect with stories you love.</p>
+    </div>
+
+    <!-- Right Cột: Form Panel -->
+    <div class="auth-right-panel">
+      <div class="auth-panel-header">
+        <h2 id="auth-title">Sign In</h2>
+        <p class="auth-subtitle" id="auth-subtitle-text">Welcome back! Please enter your details.</p>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="login-email" placeholder="example@gmail.com" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-auth-submit" id="btn-login-submit">
+          <span>Sign In</span>
+        </button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="register-displayname">Display Name (Pen Name)</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="register-displayname" placeholder="e.g. Summer Breeze" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-username">Unique Username (For searches & tags)</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">@</span>
+            <input type="text" id="register-username" placeholder="summer_writer" required pattern="^[a-zA-Z0-9_]{3,15}$" title="Username must be 3-15 chars, alphanumeric or underscores only.">
+          </div>
+          <small class="form-help">No spaces, only letters, numbers, and underscores.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="register-email" placeholder="example@gmail.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="register-password" placeholder="At least 6 characters" required minlength="6">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-auth-submit" id="btn-register-submit">
+          <span>Create Account</span>
+        </button>
+      </form>
+
+      <!-- SEPARATOR -->
+      <div class="auth-divider">
+        <span>Or</span>
+      </div>
+
+      <!-- GOOGLE BUTTON -->
+      <button type="button" class="btn btn-secondary btn-google" id="btn-google-signin">
+        <svg viewBox="0 0 48 48" width="20" height="20" class="google-icon">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24c0-1.55-.15-3.24-.47-4.78H24v9.06h12.66c-.54 2.87-2.17 5.31-4.6 6.94l7.14 5.53C43.38 36.63 46.5 30.87 46.5 24z"/>
+          <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.98-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.14-5.53c-2.1 1.4-4.8 2.22-8.75 2.22-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Sign In with Google</span>
+      </button>
+
+      <!-- SWITCH LINK -->
+      <div class="auth-footer">
+        <span id="switch-text">Don't have an account?</span>
+        <button type="button" class="btn-link" id="btn-switch-auth">Sign up now</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

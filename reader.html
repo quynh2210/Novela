@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading - Novela</title>
+  <meta name="description" content="Immersive chapter reader on Novela - customize font, size and theme.">
+  <link rel="icon" type="image/x-icon" href="img/logo-round.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body class="reader-body">
+
+  <!-- ── Top Reading Bar ── -->
+  <header class="reader-header" id="reader-header">
+    <div class="reader-header-left">
+      <a href="#" class="reader-back-btn" id="reader-back-btn" title="Back to story">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="reader-breadcrumb">
+        <span class="reader-story-title" id="reader-story-title">Loading...</span>
+        <svg viewBox="0 0 24 24" class="breadcrumb-sep"><polyline points="9 18 15 12 9 6"/></svg>
+        <span class="reader-chapter-title" id="reader-chapter-title">Chapter</span>
+      </div>
+    </div>
+
+    <div class="reader-header-right">
+      <!-- Settings toggle -->
+      <button class="reader-icon-btn" id="btn-reader-settings" title="Reading Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <!-- Chapter list toggle -->
+      <button class="reader-icon-btn" id="btn-chapters-panel" title="All Chapters">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Settings Panel ── -->
+  <div class="reader-settings-panel" id="reader-settings-panel">
+    <div class="settings-group">
+      <label>Font Size</label>
+      <div class="settings-controls">
+        <button class="settings-btn" id="btn-font-dec">A−</button>
+        <span id="font-size-display">18px</span>
+        <button class="settings-btn" id="btn-font-inc">A+</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <label>Line Spacing</label>
+      <div class="settings-controls">
+        <button class="settings-btn" id="btn-spacing-dec">≡−</button>
+        <span id="spacing-display">1.9</span>
+        <button class="settings-btn" id="btn-spacing-inc">≡+</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <label>Width</label>
+      <div class="settings-controls">
+        <button class="settings-btn" id="btn-width-narrow">Narrow</button>
+        <button class="settings-btn active" id="btn-width-normal">Normal</button>
+        <button class="settings-btn" id="btn-width-wide">Wide</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <label>Theme</label>
+      <div class="theme-swatches">
+        <button class="swatch dark active" data-theme="dark" title="Dark"></button>
+        <button class="swatch sepia" data-theme="sepia" title="Sepia"></button>
+        <button class="swatch light" data-theme="light" title="Light"></button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <label>Font</label>
+      <div class="settings-controls font-family-controls">
+        <button class="settings-btn active" data-font="serif" id="btn-font-serif" style="font-family:Merriweather,serif">Serif</button>
+        <button class="settings-btn" data-font="sans" id="btn-font-sans">Sans</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Chapters Side Panel ── -->
+  <div class="chapters-side-panel" id="chapters-side-panel">
+    <div class="side-panel-header">
+      <h3>Chapters</h3>
+      <button class="reader-icon-btn" id="btn-close-chapters-panel">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="side-chapters-list" id="side-chapters-list">
+      <div class="dots-loader"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="side-panel-backdrop" id="side-panel-backdrop"></div>
+
+  <!-- ── Progress bar ── -->
+  <div class="reading-progress-bar" id="reading-progress-bar"></div>
+
+  <!-- ── Main Content ── -->
+  <main class="reader-main" id="reader-main">
+    <article class="reader-article" id="reader-article">
+
+      <h1 class="reader-chapter-heading" id="reader-chapter-heading">Loading...</h1>
+      <div class="reader-chapter-meta" id="reader-chapter-meta">
+        <span id="reader-chapter-date">—</span>
+        <span class="reader-dot">·</span>
+        <span id="reader-word-count">— words</span>
+      </div>
+      <div class="reader-divider"></div>
+
+      <div class="reader-content" id="reader-content">
+        <div class="dots-loader"><span></span><span></span><span></span></div>
+      </div>
+
+    </article>
+
+    <!-- ── Chapter Navigation ── -->
+    <nav class="reader-chapter-nav" id="reader-chapter-nav">
+      <button class="btn btn-secondary" id="btn-prev-chapter" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Previous Chapter
+      </button>
+      <a href="#" class="btn btn-secondary btn-story-link" id="btn-story-index">Chapter List</a>
+      <button class="btn btn-primary" id="btn-next-chapter" disabled>
+        Next Chapter
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </nav>
+
+    <!-- Comments teaser -->
+    <div class="reader-comments-link glass-card">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <a href="#" id="link-story-comments">View all comments on this story</a>
+    </div>
+
+    <!-- Chapter Comments Section -->
+    <section class="reader-chapter-comments" id="reader-chapter-comments">
+      <div class="rcc-header">
+        <h3 class="rcc-title">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chapter Comments
+        </h3>
+      </div>
+      <div id="chapter-comment-form" class="rcc-form" style="display:none;">
+        <textarea id="chapter-comment-input" class="rcc-textarea" placeholder="Comment on this chapter..." rows="3"></textarea>
+        <button class="btn btn-primary" id="btn-post-chapter-comment">Post</button>
+      </div>
+      <p class="rcc-sign-prompt" id="rcc-sign-prompt">Sign in to comment on this chapter.</p>
+      <div class="rcc-list" id="chapter-comments-list">
+        <div class="dots-loader"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXP Toast Notification -->
+  <div class="exp-popup" id="exp-popup">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <div>
+      <strong>+25 EXP Earned!</strong>
+      <span>Thanks for reading to the end of this chapter</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/reader.js"></script>
+</body>
+</html>
+
