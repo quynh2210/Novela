@@ -1,0 +1,315 @@
+/* css/notifications.css */
+
+/* ── Page Header ── */
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.notif-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notif-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--hover-text-color);
+}
+
+.notif-unread-badge {
+  background: linear-gradient(135deg, #8b5cf6, #5865f2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 20px;
+  min-width: 24px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(139,92,246,0.4);
+}
+
+.notif-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-notif-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  color: var(--main-text-color);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+
+.btn-notif-action svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.btn-notif-action:hover {
+  background: var(--hover-color);
+  border-color: var(--active-color);
+  color: var(--active-color);
+}
+
+.btn-notif-action.danger:hover {
+  background: rgba(239,68,68,0.08);
+  border-color: rgba(239,68,68,0.4);
+  color: #ef4444;
+}
+
+/* ── Filter Tabs ── */
+.notif-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.notif-filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-text-color);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-sans);
+}
+
+.notif-filter-tab svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.notif-filter-tab:hover {
+  color: var(--main-text-color);
+  background: var(--hover-color);
+}
+
+.notif-filter-tab.active {
+  color: var(--active-color);
+  background: var(--active-bg);
+  border-color: rgba(139,92,246,0.25);
+}
+
+/* ── Notifications List ── */
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Single Notification Card ── */
+.notif-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.notif-card:hover {
+  background: var(--hover-color);
+  border-color: var(--border-color);
+  transform: translateX(2px);
+}
+
+/* Unread glow */
+.notif-card.unread {
+  border-left: 3px solid var(--active-color);
+  background: linear-gradient(to right, rgba(139,92,246,0.06), var(--card-bg));
+}
+
+.notif-card.unread:hover {
+  background: linear-gradient(to right, rgba(139,92,246,0.10), var(--hover-color));
+}
+
+/* Unread dot */
+.notif-unread-dot {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  background: var(--active-color);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(139,92,246,0.6);
+  flex-shrink: 0;
+}
+
+/* Icon area */
+.notif-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.notif-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.notif-icon-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.notif-icon-inner svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Type colour variants */
+.notif-icon-inner.chapter  { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.notif-icon-inner.follower { background: linear-gradient(135deg, #8b5cf6, #5865f2); }
+.notif-icon-inner.comment  { background: linear-gradient(135deg, #10b981, #047857); }
+
+/* Text */
+.notif-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-message {
+  font-size: 14px;
+  color: var(--main-text-color);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.notif-message strong {
+  color: var(--hover-text-color);
+}
+
+.notif-time {
+  font-size: 12px;
+  color: var(--muted-text-color);
+}
+
+.notif-cover {
+  width: 42px;
+  height: 58px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ── Empty state ── */
+.notif-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.notif-empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(139,92,246,0.08);
+  border: 2px solid rgba(139,92,246,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.notif-empty-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--active-color);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.notif-empty h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hover-text-color);
+  margin-bottom: 10px;
+}
+
+.notif-empty p {
+  font-size: 14px;
+  color: var(--muted-text-color);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+/* ── Sidebar badge ── */
+.menu-item .notif-badge {
+  background: linear-gradient(135deg, #8b5cf6, #5865f2);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 12px;
+  min-width: 18px;
+  text-align: center;
+  margin-left: auto;
+  box-shadow: 0 0 8px rgba(139,92,246,0.5);
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { box-shadow: 0 0 8px rgba(139,92,246,0.5); }
+  50%       { box-shadow: 0 0 16px rgba(139,92,246,0.9); }
+}
+
+@media (max-width: 768px) {
+  .notif-header { flex-direction: column; align-items: stretch; }
+  .notif-filter-tabs { flex-wrap: wrap; }
+}

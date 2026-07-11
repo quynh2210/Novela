@@ -1,0 +1,488 @@
+/* css/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+
+:root {
+  /* Dark Theme Classic  */
+  --background-color: #000000;
+  --panel-bg: #000000;
+  --card-bg: #0d0d0d;
+  --card-border: #353535;
+  --active-color: #5865f2; /* Active color cũ */
+  --active-bg: rgba(88, 101, 242, 0.12);
+  --border-color: #353535;
+  --hover-color: #1a1b1d;
+  --main-text-color: #94a3b8;
+  --muted-text-color: #64748b;
+  --dark-text-color: #475569;
+  --hover-text-color: #f8fafc;
+  
+  /* Trạng thái */
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --info-color: #3b82f6;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  
+  /* Shadow & Blur */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 0 12px rgba(88, 101, 242, 0.25);
+  --glass-blur: blur(0px); /* Bỏ blur kính mờ, chuyển sang solid tối */
+
+  /* Layout */
+  --sidebar-width: 170px;
+  --sidebar-collapsed-width: 170px; 
+  --header-height: 70px;
+
+  /* Banner custom theme variables */
+  --banner-accent-bg: rgba(88, 101, 242, 0.1);
+  --banner-overlay-bg: rgba(59, 130, 246, 0.15);
+  --banner-badge-border: rgba(139, 92, 246, 0.2);
+  --story-banner:rgba(11,15,25,0.92);
+  --story-banner-linear:rgba(11,15,25,0.5)
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--main-text-color);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Scrollbar đẹp hơn */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--active-color);
+}
+
+/* Layout chính của các trang */
+.app-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  max-width: calc(100% - var(--sidebar-width));
+  min-width: 0;
+  padding: 30px 40px;
+  min-height: 100vh;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.main-content.collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--active-color), #3b82f6);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--main-text-color);
+  border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--hover-text-color);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger-color);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.btn-danger:hover {
+  background: var(--danger-color);
+  color: #ffffff;
+}
+
+.btn-icon-only {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Loading */
+.dots-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  padding: 10px;
+}
+.dots-loader span {
+  width: 8px;
+  height: 8px;
+  background-color: var(--active-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: dot-blink 1.4s infinite both;
+}
+.dots-loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots-loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot-blink {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Toast Message */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+.toast {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+  color: var(--hover-text-color);
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 400px;
+  animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.toast.success { border-left: 4px solid var(--success-color); }
+.toast.error { border-left: 4px solid var(--danger-color); }
+.toast.info { border-left: 4px solid var(--info-color); }
+.toast.warning { border-left: 4px solid var(--warning-color); }
+
+@keyframes slide-in {
+  from {
+    transform: translateY(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.toast.fade-out {
+  animation: fade-out 0.3s ease forwards;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Skeleton Loading cho truyện */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 37%, rgba(255,255,255,0.03) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Empty State / Error State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted-text-color);
+}
+.empty-state svg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--dark-text-color);
+  margin-bottom: 16px;
+}
+.empty-state h3 {
+  color: var(--main-text-color);
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 80px; /* Tự động thu gọn trên tablet */
+  }
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    flex-direction: column;
+  }
+  .main-content {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+    padding: 16px;
+    padding-bottom: 80px; /* Tránh đè tabbar dưới nếu có */
+  }
+}
+
+/* =========================================================================
+   THEME SYSTEMS (8 THEMES)
+   ========================================================================= */
+
+/* 2. Cozy Light */
+body.theme-light {
+  --background-color: #f8fafc;
+  --panel-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #cbd5e1;
+  --border-color: #e2e8f0;
+  --hover-color: #f1f5f9;
+  --main-text-color: #334155;
+  --muted-text-color: #64748b;
+  --dark-text-color: #94a3b8;
+  --hover-text-color: #0f172a;
+  --shadow-glow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  --banner-accent-bg: rgba(59, 130, 246, 0.05);
+  --banner-overlay-bg: rgba(59, 130, 246, 0.08);
+  --banner-badge-border: rgba(59, 130, 246, 0.15);
+  --story-banner: rgba(142, 156, 163, 0.92);
+  --story-banner-linear:#ffffff42;
+  --reader-accent: #ffffff42
+}
+body.theme-light input,
+body.theme-light textarea,
+body.theme-light select {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+body.theme-light input::placeholder,
+body.theme-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+body.theme-light .input-wrapper {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+body.theme-light .input-wrapper input {
+  color: #0f172a !important;
+  background: none !important;
+}
+body.theme-light .input-wrapper:focus-within {
+  border-color: var(--active-color) !important;
+  background: #ffffff !important;
+}
+body.theme-light .glass-card {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+body.theme-light .menu-item.active {
+  background-color: var(--active-bg) !important;
+}
+body.theme-light .hero-banner {
+  background: linear-gradient(135deg, rgba(226, 232, 240, 0.8) 0%, var(--banner-accent-bg) 100%) !important;
+}
+body.theme-light .hero-title {
+  background: linear-gradient(135deg, #0f172a 60%, var(--muted-text-color)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body.theme-light .dots-loader span {
+  background-color: var(--active-color) !important;
+}
+
+/* 3. Cyber Neon */
+body.theme-cyber {
+  --background-color: #04070d;
+  --panel-bg: #060a14;
+  --card-bg: #080b19;
+  --card-border: #123035;
+  --border-color: #121c35;
+  --hover-color: #0b1826;
+  --active-color: #0059d6;
+  --active-bg: rgba(0, 111, 214, 0.1);
+  --shadow-glow: 0 0 10px rgba(0, 78, 214, 0.2);
+  --banner-accent-bg: rgba(0, 203, 214, 0.08);
+  --banner-overlay-bg: rgba(0, 100, 214, 0.12);
+  --banner-badge-border: rgba(0, 82, 214, 0.2);
+  --story-banner:rgba(10, 18, 39, 0.92);
+  --story-banner-linear:rgba(11,15,25,0.5)
+}
+
+/* 4. Emerald Forest*/
+body.theme-emerald {
+  --background-color: #030a07;
+  --panel-bg: #050e0a;
+  --card-bg: #071510;
+  --card-border: #102f20;
+  --border-color: #102f20;
+  --hover-color: #0a1f15;
+  --active-color: #10b981;
+  --active-bg: rgba(16, 185, 129, 0.1);
+  --shadow-glow: 0 0 10px rgba(16, 185, 129, 0.2);
+  --banner-accent-bg: rgba(16, 185, 129, 0.08);
+  --banner-overlay-bg: rgba(16, 185, 129, 0.12);
+  --banner-badge-border: rgba(16, 185, 129, 0.20);
+  --story-banner:rgba(12, 25, 11, 0.92);
+  --story-banner-linear:rgba(11,15,25,0.5)
+}
+
+/* 5. Sunset Rose */
+body.theme-rose {
+  --background-color: #0a0408;
+  --panel-bg: #0f060c;
+  --card-bg: #150911;
+  --card-border: #301026;
+  --border-color: #301026;
+  --hover-color: #1c0a18;
+  --active-color: #ec4899;
+  --active-bg: rgba(236, 72, 153, 0.1);
+  --shadow-glow: 0 0 10px rgba(236, 72, 153, 0.2);
+  --banner-accent-bg: rgba(236, 72, 153, 0.08);
+  --banner-overlay-bg: rgba(236, 72, 153, 0.12);
+  --banner-badge-border: rgba(236, 72, 153, 0.20);
+    --story-banner:rgba(25, 11, 25, 0.92);
+  --story-banner-linear:rgba(11,15,25,0.5);
+}
+
+/* 6. Golden Sands */
+body.theme-gold {
+  --background-color: #0a0804;
+  --panel-bg: #0f0c06;
+  --card-bg: #15110a;
+  --card-border: #302612;
+  --border-color: #302612;
+  --hover-color: #1d170d;
+  --active-color: #f59e0b;
+  --active-bg: rgba(245, 158, 11, 0.1);
+  --shadow-glow: 0 0 10px rgba(245, 158, 11, 0.2);
+  --banner-accent-bg: rgba(245, 158, 11, 0.08);
+  --banner-overlay-bg: rgba(245, 158, 11, 0.12);
+  --banner-badge-border: rgba(245, 158, 11, 0.20);
+  --story-banner:rgba(25, 24, 11, 0.92);
+}
+
+/* 7. Royal Amethyst */
+body.theme-amethyst {
+  --background-color: #07040a;
+  --panel-bg: #0b0710;
+  --card-bg: #100a18;
+  --card-border: #251237;
+  --border-color: #251237;
+  --hover-color: #160e24;
+  --active-color: #8b5cf6;
+  --active-bg: rgba(139, 92, 246, 0.1);
+  --shadow-glow: 0 0 10px rgba(139, 92, 246, 0.2);
+  --banner-accent-bg: rgba(139, 92, 246, 0.08);
+  --banner-overlay-bg: rgba(139, 92, 246, 0.12);
+  --banner-badge-border: rgba(139, 92, 246, 0.20);
+  --story-banner:rgba(22, 11, 25, 0.92);
+}
+
+/* 8. Crimson Vampire */
+body.theme-crimson {
+  --background-color: #0a0404;
+  --panel-bg: #0f0606;
+  --card-bg: #160b0b;
+  --card-border: #351212;
+  --border-color: #351212;
+  --hover-color: #1f0d0d;
+  --active-color: #ef4444;
+  --active-bg: rgba(239, 68, 68, 0.1);
+  --shadow-glow: 0 0 10px rgba(239, 68, 68, 0.2);
+  --banner-accent-bg: rgba(239, 68, 68, 0.08);
+  --banner-overlay-bg: rgba(239, 68, 68, 0.12);
+  --banner-badge-border: rgba(239, 68, 68, 0.20);
+  --story-banner:rgba(25, 11, 11, 0.92);
+}
